@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Student Feedback Form</h3>
+<form id="f">
+  Name: <input id="n" required><br><br>
+  Course: <input id="c" required><br><br>
+  Rating: <input type="number" id="r" min="1" max="5" required><br><br>
+  Comments:<br><textarea id="cm" required></textarea><br><br>
+  File: <input type="file" id="fl"><br><br>
+  <button>Submit</button>
+</form>
+<p id="msg" style="color:green;"></p>
+
+<script>
+f.onsubmit = e => {
+  e.preventDefault();
+  console.log({
+    Name: n.value, Course: c.value,
+    Rating: r.value, Comments: cm.value,
+    File: fl.files[0]?.name || "No file"
+  });
+  msg.textContent = "Feedback submitted successfully!";
+  f.reset();
+};
+</script>
+</body>
+</html>
